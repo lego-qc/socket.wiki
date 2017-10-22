@@ -2,7 +2,7 @@
 Szabályzási algoritmusokra a legkülönfélébb rendszerek tervezésénél lehet szükségünk: folyamatirányítás, robotika, erőművek, tápegységek. Ezen az alkalmon igyekszünk bemutatni, hogy érdemes egy alapszintű szabályzás implementálásának nekilátni, úgy hogy a témában teljesen kezdők is sikeresen tudják alkalmazni az átadott tudást a vizsgafeladat során.
 
 ## Szabályzás hatásvázlata
-Szabályzásra akkor van szükségünk egy rendszer irányításakor, ha nem tudjuk közvetlenül befolyásolni a szakasz (rendszer) irányítani kívánt paraméterét, viszont valami közvetett módon tudunk rá hatni. Gondoljunk csak például a modern autók sebességtartó funkciójára (tempomat): A vezető a kívánt sebességet állítja be, a rendszer pedig a motortól kért teljesítmény értéket változtatja. Nyilvánvaló, hogy ez összefüggésben van az autó sebességével, azonban mégse tudjuk azt mondani a motornak, hogy most adjon ki adott sebességhez szükséges teljesítményt. Még ha egy konstans sebesség tartását írjuk is elő, akkor is könnyen belátható, hogy egy emelkedő, vagy széllökés hatására csökkenni/növekedni fog az autó sebessége azonos leadott teljesítmény mellett. Itt jön a képbe a visszacsatolt szabályzási kör használata:
+Szabályzásra akkor van szükségünk egy rendszer irányításakor, ha nem tudjuk közvetlenül befolyásolni a szakasz (rendszer) irányítani kívánt paraméterét, viszont közvetett módon tudunk rá hatni. Gondoljunk csak például a modern autók sebességtartó funkciójára (tempomat): A vezető a kívánt sebességet állítja be, a rendszer pedig a motortól kért teljesítmény értéket változtatja. Nyilvánvaló, hogy ez összefüggésben van az autó sebességével, azonban mégse tudjuk azt mondani a motornak, hogy most adjon ki adott sebességhez szükséges teljesítményt. Még ha egy konstans sebesség tartását írjuk is elő, akkor is könnyen belátható, hogy egy emelkedő, vagy széllökés hatására csökkenni/növekedni fog az autó sebessége azonos leadott teljesítmény mellett. Itt jön a képbe a visszacsatolt szabályzási kör használata:
 
 ![zárt kör](https://www.tutorialspoint.com/control_systems/images/closed_loop.jpg)
 
@@ -12,8 +12,8 @@ Az előírt paraméter az input ágon található, a szabályzott paraméter ped
 
 Rengeteg féle szabályzóalgoritmust fejlesztettek ki, és a mai napig születnek újak, mi most az alapvetőnek mondható PID algoritmussal fogunk megismerkedni.
 Az algoritmus egyenlete nagyon egyszerű, mégis rengetek esetben bőven elég a feladat megoldásához. Három részre bontható a felépítése: arányos (Propotional), integráló (Integral) és deriváló (Derivate) tagokra, a kimenet ezen tagok összege. Az arányos tag egyszerűen a hibajel felszorzott értéke, az integráló tag a hibajel integráljának, a deriváló tag pedig deriváltjának egy konstanssal szorzott értéke. Az algoritmus tervezésekor a mintavételi időt és a három konstans tényező értékét kell jól megválasztani. A konstansok hatása a rendszer viselkedésére:
- * **Proptional:** A hibajel direktbe szorozva lesz ezzel az értékkel, így kisebb hibára nagyobb beavatkozójellel reagál a szabályzó, így gyorsítja a hiba korrigálását, azonban könnyen instabillá válhat a rendszer nagy értékek esetén és oszcillációba kezdhet a szakasz.
- * **Integral:** Lassítja a rendszer reagálási idejét, de megszünteti az állandó hibát.
+ * **Proptional:** A hibajel direktbe szorozva lesz ezzel az értékkel, így kisebb hibára is nagyobb beavatkozójellel reagál a szabályzó, így gyorsítja a hiba korrigálását, azonban könnyen instabillá válhat a rendszer nagy értékek esetén és oszcillációba kezdhet a szakasz.
+ * **Integral:** Lassítja a rendszer reagálási idejét, negatív hatással van a stabilitásra, de megszünteti az állandó hibát.
  * **Derivative:** Értékének növelésével agresszívebben reagál a rendszer a szabályzott változó megváltozására, így gyorsítja a beállás sebességét, azonban túl érzékennyé teheti a rendszert a zajokra.
 
 ![](https://upload.wikimedia.org/wikipedia/commons/3/33/PID_Compensation_Animated.gif)
@@ -29,6 +29,8 @@ Bár az algoritmus ismertetése után bárki könnyen implementálhatja az algor
 #define P 1.0
 #define I 0.0
 #define D 0.0
+
+
 task main() {
   float integral = 0;
   float lastError = 0;
