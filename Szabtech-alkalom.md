@@ -16,6 +16,8 @@ Az algoritmus egyenlete nagyon egyszerű, mégis rengetek esetben bőven elég a
  * **Integral:** Lassítja a rendszer reagálási idejét, de megszünteti az állandó hibát.
  * **Derivative:** Értékének növelésével agresszívebben reagál a rendszer a szabályzott változó megváltozására, így gyorsítja a beállás sebességét, azonban túl érzékennyé teheti a rendszert a zajokra.
 
+![](https://upload.wikimedia.org/wikipedia/commons/3/33/PID_Compensation_Animated.gif)
+
 Mint láthatjuk a paraméterek megválasztása során kompromisszumot kell hoznunk. A teljes rendszerünk nem lehet instabil a legtöbb alkalmazás esetén, viszont szeretnénk minél gyorsabb beállást. A paraméterek megválasztására az előadáson láthatunk példákat.
 ## Szabályzó implementálása
 Bár az algoritmus ismertetése után bárki könnyen implementálhatja az algoritmust, az alkalom felgyorsítása érdekében azonban előre megírtuk az algoritmus vázát:
@@ -91,3 +93,5 @@ task main() {
   Off(OUT_AB);
 }
 `
+További leírások:
+[NI White paper](http://www.ni.com/white-paper/3782/en/)
