@@ -82,7 +82,7 @@ task main() {
                      output = -100;
            }
            
-           //Beavatkozójel érvényre juttatása (az irány a motorok állásítól függhet rover-enkként)
+           //Beavatkozójel érvényre juttatása (az irány a motorok állásától függhet rover-enként)
            OnFwdSync(OUT_AB, (-1 *output), 0);
 
            //Távolság (szabályzott jellemző) megjelenítés
@@ -95,5 +95,6 @@ task main() {
   Off(OUT_AB);
 }
 `
+
 További leírások:
 [NI White paper](http://www.ni.com/white-paper/3782/en/)
